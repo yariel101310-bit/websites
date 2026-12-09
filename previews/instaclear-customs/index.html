@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instaclear Customs</title>
+<meta name="description" content="Car trouble? We can take a look">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;color:#1f2933;background:#ffffff}
+svg{display:block;max-width:100%}
+a{color:#1f2933;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #1f2933;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Archivo",Georgia,serif;font-weight:700;line-height:1.15;margin:0;color:#1f2933}
+h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+.site-header{position:sticky;top:0;z-index:50;background:#1f2933;border-bottom:1px solid #f5b700}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{font-family:"Archivo",Georgia,serif;font-weight:700;font-size:21px;color:#ffffff;text-decoration:none}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:#f5b700}
+.nav .nav-call{padding:0 20px;border-radius:999px;background:#f5b700;color:#111827;border:0}
+.menu-toggle{display:none;align-items:center;min-height:44px;padding:0 16px;font:inherit;font-weight:600;color:#ffffff;background:transparent;border:2px solid #ffffff;border-radius:10px;cursor:pointer}
+.hero{padding:64px 0 72px;background:linear-gradient(180deg,#ffffff 0%,#f3f4f6 100%)}
+.hero-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.eyebrow{margin:0 0 14px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1f2933}
+.hero h1{font-size:clamp(38px,5vw,56px);margin:0 0 16px;letter-spacing:-.01em}
+.tagline{font-size:20px;margin:0 0 28px;max-width:34ch}
+.hero-buttons,.visit-actions{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;background:#f5b700;color:#111827;border:2px solid #f5b700;transition:background .15s ease,color .15s ease}
+.button:hover{background:#b48100;border-color:#b48100;color:#111827}
+.button-outline{background:transparent;color:#1f2933;border-color:#1f2933}
+.button-outline:hover{background:#1f2933;border-color:#1f2933;color:#ffffff}
+.hero-pic{height:380px;border-radius:16px;overflow:hidden;background:#f3f4f6;box-shadow:0 24px 48px -24px rgba(0,0,0,.35)}
+.hero-pic svg{width:100%;height:100%}
+.section{padding:72px 0;scroll-margin-top:68px}
+.section-band{background:#f3f4f6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;gap:8px;height:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:20px}
+.price{font-weight:700;font-size:18px;color:#1f2933;white-space:nowrap}
+.note{margin:0;font-size:15px;opacity:.8}
+.about-inner{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.about-text{margin:0;font-size:19px;max-width:60ch}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.hours{width:100%;max-width:480px;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.hours td{padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.07)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{font-weight:700}
+.hours tr.today td:first-child{box-shadow:inset 4px 0 0 #f5b700}
+.hours-raw{margin:0;font-size:18px}
+.visit-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:28px}
+.visit-card p{margin:0 0 12px}
+.visit-card .label{margin:0 0 2px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.visit-actions{margin-top:20px}
+footer{background:#1f2933;color:#ffffff;padding:40px 0;font-size:15px}
+footer p{margin:0 0 6px;opacity:.85}
+.footer-name{font-weight:600;opacity:1}
+@media (max-width:899px){
+.hero-inner,.about-inner,.info-grid{grid-template-columns:1fr;gap:32px}
+.hero-pic{height:260px}
+}
+@media (max-width:639px){
+.section{padding:48px 0}.hero{padding:36px 0 48px}
+.hero-buttons .button,.visit-actions .button{width:100%}
+.menu-toggle{display:inline-flex}
+.nav{position:fixed;top:0;right:0;bottom:0;width:78%;max-width:320px;flex-direction:column;align-items:stretch;gap:8px;padding:84px 24px 32px;background:#1f2933;border-left:1px solid #f5b700;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.nav.open{transform:none;visibility:visible}
+.nav .nav-call{justify-content:center;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="preview-banner" style="background:#111827;color:#fff;text-align:center;font-size:14px;padding:8px 16px;">Free preview made for Instaclear Customs. Not the official site.</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Instaclear Customs</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#about">About</a><a href="#hours">Hours</a><a href="#visit">Visit</a><a href="tel:+18324289307" class="nav-call">Call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Car repair · Houston, TX 77087-6420</p>
+        <h1>Instaclear Customs</h1>
+        <p class="tagline">Car trouble? We can take a look</p>
+        <div class="hero-buttons"><a href="tel:+18324289307" class="button">Call +1-832-428-9307</a><a href="https://www.google.com/maps/search/?api=1&query=Instaclear%20Customs%206638%20Ledbetter%20Street%2C%20Houston%2C%20TX%2077087-6420" class="button button-outline">Get directions</a></div>
+      </div>
+      <div class="hero-pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" width="600" height="400" role="img" aria-label="Workbench with a phone being repaired, a screwdriver and a wrench"><rect width="600" height="400" fill="#f3f4f6"/><circle cx="30" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="30" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="30" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="30" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="30" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="30" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="70" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="110" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="150" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="190" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="230" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="270" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="310" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="350" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="390" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="430" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="470" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="510" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="550" cy="230" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="30" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="70" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="110" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="150" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="190" r="3" fill="#1f2933" opacity="0.12"/><circle cx="590" cy="230" r="3" fill="#1f2933" opacity="0.12"/><g transform="translate(470 60) rotate(30)"><rect x="-8" y="0" width="16" height="120" rx="8" fill="#1f2933"/><circle cx="0" cy="0" r="26" fill="#1f2933"/><rect x="-10" y="-30" width="20" height="26" fill="#f3f4f6"/></g><g transform="translate(110 70) rotate(-25)"><rect x="-12" y="0" width="24" height="70" rx="8" fill="#f5b700"/><rect x="-4" y="70" width="8" height="80" fill="#9aa5b1"/><rect x="-8" y="150" width="16" height="8" rx="2" fill="#9aa5b1"/></g><rect x="0" y="270" width="600" height="130" fill="#1f2933"/><rect x="0" y="270" width="600" height="14" fill="#f5b700"/><rect x="230" y="118" width="140" height="232" rx="22" fill="#1f2933" transform="rotate(-8 300 234)"/><rect x="242" y="136" width="116" height="190" rx="10" fill="#dbe7f3" transform="rotate(-8 300 234)"/><path d="M262 156 l40 60 l-22 30 l54 60" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 300 234)"/><g transform="translate(450 330)"><circle r="34" fill="#f5b700"/><circle r="13" fill="#1f2933"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(0)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(45)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(90)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(135)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(180)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(225)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(270)"/><rect x="-7" y="-46" width="14" height="16" rx="2" fill="#f5b700" transform="rotate(315)"/></g><rect x="90" y="318" width="90" height="28" rx="6" fill="#9aa5b1"/><rect x="100" y="326" width="70" height="12" rx="3" fill="#1f2933" opacity="0.5"/></svg></div>
+    </div>
+  </section>
+
+  <section id="services" class="section section-band">
+    <div class="wrap">
+      <div class="section-head"><h2>Services</h2></div>
+      <ul class="grid"><li class="card"><div class="card-top"><h3>Diagnostics &amp; repair</h3></div><p class="note">Most faults fixed same day</p></li>
+<li class="card"><div class="card-top"><h3>Parts &amp; accessories</h3></div><p class="note">Quality parts, fitted properly</p></li></ul>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap about-inner">
+      <h2>About us</h2>
+      <p class="about-text">We fix things quickly and honestly, so you can get on with your day. Tell us what is wrong and we will tell you the options.</p>
+    </div>
+  </section>
+
+  <section id="hours" class="section section-band">
+    <div class="wrap info-grid">
+      <div>
+        <h2>Opening hours</h2>
+        <table class="hours"><caption class="sr-only">Opening hours</caption><tr><td>Monday</td><td>09:00-17:00</td></tr>
+<tr><td>Tuesday</td><td>09:00-17:00</td></tr>
+<tr><td>Wednesday</td><td>09:00-17:00</td></tr>
+<tr><td>Thursday</td><td>09:00-17:00</td></tr>
+<tr><td>Friday</td><td>09:00-17:00</td></tr>
+<tr><td>Saturday</td><td>09:00-15:00</td></tr>
+<tr><td>Sunday</td><td>Closed</td></tr></table><script>(function(){var rows=document.querySelectorAll(".hours tr");var d=(new Date().getDay()+6)%7;if(rows[d])rows[d].classList.add("today");})();</script>
+      </div>
+      <div id="visit" class="visit-card">
+        <h2>Visit us</h2>
+        <p class="label">Address</p><p>6638 Ledbetter Street, Houston, TX 77087-6420</p><p class="label">Phone</p><p><a href="tel:+18324289307">+1-832-428-9307</a></p><p class="label">Email</p><p><a href="mailto:instaclearhr%40gmail.com">instaclearhr@gmail.com</a></p>
+        <div class="visit-actions"><a href="https://www.google.com/maps/search/?api=1&query=Instaclear%20Customs%206638%20Ledbetter%20Street%2C%20Houston%2C%20TX%2077087-6420" class="button">Get directions</a><a href="tel:+18324289307" class="button button-outline">Call +1-832-428-9307</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-name">Instaclear Customs · 6638 Ledbetter Street, Houston, TX 77087-6420 · +1-832-428-9307</p>
+    <p>&copy; 2026 Instaclear Customs</p>
+    
+  </div>
+</footer>
+<script>
+var btn=document.querySelector(".menu-toggle"),nav=document.getElementById("site-nav");if(btn&&nav){btn.addEventListener("click",function(){var open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",String(open));});nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");}});}
+</script>
+</body>
+</html>
